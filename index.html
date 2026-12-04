@@ -495,6 +495,127 @@
   text-decoration: underline;
 }
 
+
+/* =========================================================
+   Q 版现代扁平风主题 (.theme-chibi)
+   ========================================================= */
+.mario-shell.theme-chibi .mario-top-bar {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+}
+
+.mario-shell.theme-chibi .px-btn {
+  border-radius: 999px;
+  border: none;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
+  font-family: inherit;
+  padding: 7px 14px;
+}
+
+.mario-shell.theme-chibi .px-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+}
+
+.mario-shell.theme-chibi .world-card {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  font-family: inherit;
+}
+
+.mario-shell.theme-chibi .world-card.selected {
+  border-color: #f59e0b;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.22);
+}
+
+.mario-shell.theme-chibi .mario-stage-wrap {
+  border: 2px solid #cbd5e1;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+.mario-shell.theme-chibi #mario-canvas {
+  image-rendering: auto;
+}
+
+.mario-shell.theme-chibi .mario-controls-bar {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.mario-shell.theme-chibi .skill-chip,
+.mario-shell.theme-chibi .pad-btn {
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+  font-family: inherit;
+}
+
+.mario-shell.theme-chibi .skill-chip.equipped {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.mario-shell.theme-chibi .skill-key {
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.18);
+}
+
+.mario-shell.theme-chibi .pad-btn.jump {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  color: #ffffff;
+  border-color: #ea580c;
+}
+
+.mario-shell.theme-chibi .mario-hint-strip {
+  border-radius: 14px;
+  border: 1.5px solid #fcd34d;
+  background: #fffbeb;
+}
+
+.mario-shell.theme-chibi .mario-modal {
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.28);
+}
+
+.mario-shell.theme-chibi .mario-modal-kicker,
+.mario-shell.theme-chibi .mario-quiz-opt,
+.mario-shell.theme-chibi .mario-feedback {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.mario-shell.theme-chibi .mario-atlas {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.mario-shell.theme-chibi .atlas-card {
+  border-radius: 14px;
+  border-width: 1.5px;
+  box-shadow: none;
+}
+
+.mario-shell.theme-chibi .atlas-card.unlocked {
+  border-color: #f59e0b;
+  background: linear-gradient(180deg, #fffdf5 0%, #fef9c3 100%);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
+}
+
+.mario-shell.theme-chibi .atlas-tag {
+  border-radius: 999px;
+  border: none;
+}
+
   </style>
 </head>
 <body>
@@ -1172,10 +1293,11 @@
         unlocked: Array.isArray(raw.unlocked) ? raw.unlocked : [],
         answeredIds: Array.isArray(raw.answeredIds) ? raw.answeredIds : [],
         stars: raw.stars && typeof raw.stars === 'object' ? raw.stars : {},
-        muted: Boolean(raw.muted)
+        muted: Boolean(raw.muted),
+        theme: raw.theme === 'chibi' ? 'chibi' : 'pixel'
       };
     } catch {
-      return { coins: 0, unlocked: [], answeredIds: [], stars: {}, muted: false };
+      return { coins: 0, unlocked: [], answeredIds: [], stars: {}, muted: false, theme: 'pixel' };
     }
   }
 
@@ -1196,6 +1318,7 @@
             <span class="mario-hud-item">❓ 题库：<strong id="mario-quiz-count">0</strong> / ${TOTAL_POOL_COUNT}</span>
           </div>
           <div class="mario-actions">
+            <button type="button" class="px-btn" id="mario-theme-btn">🎨 画风：像素风</button>
             <button type="button" class="px-btn secondary" id="mario-mute-btn">🔊 音效开</button>
             <button type="button" class="px-btn secondary" id="mario-restart-btn">↻ 重玩本关</button>
             <button type="button" class="px-btn secondary" id="mario-reset-all-btn">重置进度</button>
@@ -1278,6 +1401,11 @@
       if (quizEl) quizEl.textContent = String(progress.answeredIds.length);
       const muteBtn = $('mario-mute-btn');
       if (muteBtn) muteBtn.textContent = progress.muted ? '🔇 已静音' : '🔊 音效开';
+      const themeBtn = $('mario-theme-btn');
+      if (themeBtn) themeBtn.textContent = progress.theme === 'chibi' ? '✨ 画风：Q版扁平' : '🎨 画风：像素风';
+      const root = $('mario-root');
+      if (root) root.classList.toggle('theme-chibi', progress.theme === 'chibi');
+      ctx.imageSmoothingEnabled = progress.theme === 'chibi';
     }
 
     function renderWorlds() {
@@ -1632,10 +1760,66 @@
       cameraX = Math.max(0, Math.min(level.world.length - CANVAS_W, targetCam));
     }
 
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
     function drawPixelPlayer(p) {
       if (invulnTimer > 0 && Math.floor(invulnTimer / 5) % 2 === 0) return;
       const sx = Math.round(p.x - cameraX);
       const sy = Math.round(p.y);
+      const isChibi = progress.theme === 'chibi';
+
+      if (isChibi) {
+        ctx.save();
+        if (p.facing < 0) {
+          ctx.translate(sx + p.w / 2, 0);
+          ctx.scale(-1, 1);
+          ctx.translate(-(sx + p.w / 2), 0);
+        }
+        const stride = p.vx !== 0 && p.onGround ? Math.sin(frame * 0.35) * 3 : 0;
+        // 鞋子
+        ctx.fillStyle = '#92400e';
+        roundRect(sx + 4 + stride, sy + 29, 9, 7, 3); ctx.fill();
+        roundRect(sx + 15 - stride, sy + 29, 9, 7, 3); ctx.fill();
+        // Q版小身子（背带裤）
+        ctx.fillStyle = '#2563eb';
+        roundRect(sx + 6, sy + 19, 16, 12, 6); ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(sx + 10, sy + 23, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(sx + 18, sy + 23, 1.8, 0, Math.PI * 2); ctx.fill();
+        // 大头萌系脸部
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath(); ctx.arc(sx + 14, sy + 12, 11, 0, Math.PI * 2); ctx.fill();
+        // 腮红 & 眼睛
+        ctx.fillStyle = '#fca5a5';
+        ctx.beginPath(); ctx.arc(sx + 18, sy + 15, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(sx + 19, sy + 11, 2, 0, Math.PI * 2); ctx.fill();
+        // 圆润小红帽
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(sx + 14, sy + 8, 11, Math.PI, 0); ctx.fill();
+        roundRect(sx + 2, sy + 6, 26, 4, 2); ctx.fill();
+        ctx.restore();
+
+        const sk = level.world.skills[equippedSkillIdx];
+        if (sk) {
+          ctx.fillStyle = 'rgba(15,23,42,0.82)';
+          roundRect(sx - 14, sy - 21, 56, 16, 8); ctx.fill();
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(sk.label, sx + 14, sy - 9);
+        }
+        return;
+      }
+
       ctx.save();
       if (p.facing < 0) {
         ctx.translate(sx + p.w / 2, 0);
@@ -1679,25 +1863,48 @@
     function draw() {
       if (!level) return;
       const w = level.world;
+      const isChibi = progress.theme === 'chibi';
       // 天空
-      ctx.fillStyle = w.sky;
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+      if (isChibi) {
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+        skyGrad.addColorStop(0, w.sky);
+        skyGrad.addColorStop(1, 'rgba(255,255,255,0.35)');
+        ctx.fillStyle = w.sky;
+        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        ctx.fillRect(0, GROUND_Y - 120, CANVAS_W, 120);
+      } else {
+        ctx.fillStyle = w.sky;
+        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+      }
 
       // 视差云朵 & 远山
-      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.fillStyle = isChibi ? 'rgba(255,255,255,0.88)' : 'rgba(255,255,255,0.75)';
       for (let i = 0; i < 6; i++) {
         const cx = ((i * 220 - cameraX * 0.25) % (CANVAS_W + 120) + (CANVAS_W + 120)) % (CANVAS_W + 120) - 60;
         const cy = 50 + (i % 3) * 32;
-        ctx.fillRect(cx, cy, 48, 14);
-        ctx.fillRect(cx + 10, cy - 8, 28, 10);
+        if (isChibi) {
+          ctx.beginPath();
+          ctx.arc(cx + 12, cy + 6, 12, 0, Math.PI * 2);
+          ctx.arc(cx + 26, cy + 2, 15, 0, Math.PI * 2);
+          ctx.arc(cx + 40, cy + 6, 11, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(cx, cy, 48, 14);
+          ctx.fillRect(cx + 10, cy - 8, 28, 10);
+        }
       }
       ctx.fillStyle = w.hill;
       for (let i = 0; i < 6; i++) {
         const hx = ((i * 280 - cameraX * 0.45) % (CANVAS_W + 200) + (CANVAS_W + 200)) % (CANVAS_W + 200) - 100;
         ctx.beginPath();
-        ctx.moveTo(hx, GROUND_Y);
-        ctx.lineTo(hx + 75, GROUND_Y - 75);
-        ctx.lineTo(hx + 150, GROUND_Y);
+        if (isChibi) {
+          ctx.arc(hx + 75, GROUND_Y, 75, Math.PI, 0);
+        } else {
+          ctx.moveTo(hx, GROUND_Y);
+          ctx.lineTo(hx + 75, GROUND_Y - 75);
+          ctx.lineTo(hx + 150, GROUND_Y);
+        }
         ctx.fill();
       }
 
@@ -1705,51 +1912,80 @@
       ctx.fillStyle = w.ground;
       ctx.fillRect(0, GROUND_Y, CANVAS_W, CANVAS_H - GROUND_Y);
       ctx.fillStyle = w.groundTop;
-      ctx.fillRect(0, GROUND_Y, CANVAS_W, 10);
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      const startTile = Math.floor(cameraX / 32) * 32;
-      for (let tx = startTile; tx < cameraX + CANVAS_W + 32; tx += 32) {
-        const sx = Math.round(tx - cameraX);
-        ctx.fillRect(sx, GROUND_Y + 10, 2, CANVAS_H - GROUND_Y);
-        ctx.fillRect(sx, GROUND_Y + 34, 32, 2);
+      ctx.fillRect(0, GROUND_Y, CANVAS_W, isChibi ? 12 : 10);
+      if (!isChibi) {
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        const startTile = Math.floor(cameraX / 32) * 32;
+        for (let tx = startTile; tx < cameraX + CANVAS_W + 32; tx += 32) {
+          const sx = Math.round(tx - cameraX);
+          ctx.fillRect(sx, GROUND_Y + 10, 2, CANVAS_H - GROUND_Y);
+          ctx.fillRect(sx, GROUND_Y + 34, 32, 2);
+        }
       }
 
       // 悬浮平台
       for (const p of level.platforms) {
         const sx = Math.round(p.x - cameraX);
-        ctx.fillStyle = '#b45309';
-        ctx.fillRect(sx, p.y, p.w, p.h);
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(sx, p.y, p.w, p.h);
+        if (isChibi) {
+          ctx.fillStyle = '#d97706';
+          roundRect(sx, p.y, p.w, p.h, 8); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.28)';
+          roundRect(sx + 4, p.y + 3, p.w - 8, 5, 3); ctx.fill();
+        } else {
+          ctx.fillStyle = '#b45309';
+          ctx.fillRect(sx, p.y, p.w, p.h);
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx, p.y, p.w, p.h);
+        }
       }
 
       // 绿色水管
       for (const pipe of level.pipes) {
         const sx = Math.round(pipe.x - cameraX);
-        ctx.fillStyle = '#22c55e';
-        ctx.fillRect(sx + 4, pipe.y + 12, pipe.w - 8, pipe.h - 12);
-        ctx.fillStyle = '#4ade80';
-        ctx.fillRect(sx, pipe.y, pipe.w, 14);
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(sx, pipe.y, pipe.w, 14);
-        ctx.strokeRect(sx + 4, pipe.y + 14, pipe.w - 8, pipe.h - 14);
+        if (isChibi) {
+          ctx.fillStyle = '#22c55e';
+          roundRect(sx + 4, pipe.y + 10, pipe.w - 8, pipe.h - 10, 4); ctx.fill();
+          ctx.fillStyle = '#4ade80';
+          roundRect(sx, pipe.y, pipe.w, 15, 6); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.35)';
+          roundRect(sx + 10, pipe.y + 16, 6, pipe.h - 20, 3); ctx.fill();
+        } else {
+          ctx.fillStyle = '#22c55e';
+          ctx.fillRect(sx + 4, pipe.y + 12, pipe.w - 8, pipe.h - 12);
+          ctx.fillStyle = '#4ade80';
+          ctx.fillRect(sx, pipe.y, pipe.w, 14);
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx, pipe.y, pipe.w, 14);
+          ctx.strokeRect(sx + 4, pipe.y + 14, pipe.w - 8, pipe.h - 14);
+        }
       }
 
       // '?' 砖块
       for (const q of level.questions) {
         const sx = Math.round(q.x - cameraX);
         const sy = Math.round(q.y + q.bumpY);
-        ctx.fillStyle = q.hit ? '#94a3b8' : '#facc15';
-        ctx.fillRect(sx, sy, q.w, q.h);
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(sx, sy, q.w, q.h);
-        ctx.fillStyle = q.hit ? '#475569' : '#78350f';
-        ctx.font = 'bold 18px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(q.hit ? '✓' : '?', sx + q.w / 2, sy + 22);
+        if (isChibi) {
+          ctx.fillStyle = q.hit ? '#94a3b8' : '#fbbf24';
+          roundRect(sx, sy, q.w, q.h, 8); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.38)';
+          roundRect(sx + 3, sy + 3, q.w - 6, 7, 4); ctx.fill();
+          ctx.fillStyle = q.hit ? '#475569' : '#78350f';
+          ctx.font = 'bold 18px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(q.hit ? '✓' : '?', sx + q.w / 2, sy + 22);
+        } else {
+          ctx.fillStyle = q.hit ? '#94a3b8' : '#facc15';
+          ctx.fillRect(sx, sy, q.w, q.h);
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx, sy, q.w, q.h);
+          ctx.fillStyle = q.hit ? '#475569' : '#78350f';
+          ctx.font = 'bold 18px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(q.hit ? '✓' : '?', sx + q.w / 2, sy + 22);
+        }
       }
 
       // 金币
@@ -1757,11 +1993,19 @@
         if (c.collected) continue;
         const sx = Math.round(c.x - cameraX);
         const bob = Math.sin(frame * 0.1 + c.x) * 3;
-        ctx.fillStyle = '#fde047';
-        ctx.fillRect(sx + 3, c.y + bob, 12, 16);
-        ctx.strokeStyle = '#b45309';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(sx + 3, c.y + bob, 12, 16);
+        if (isChibi) {
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(sx + 9, c.y + 8 + bob, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = '#fef9c3';
+          ctx.beginPath(); ctx.arc(sx + 6, c.y + 5 + bob, 2.5, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(sx + 3, c.y + bob, 12, 16);
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx + 3, c.y + bob, 12, 16);
+        }
       }
 
       // 真实生活/工业场景像素道具（踩对模组后会亮灯/激活！）
@@ -1876,24 +2120,43 @@
         drawSceneProp(e);
         if (e.dead) continue;
         const sx = Math.round(e.x - cameraX);
-        ctx.fillStyle = '#991b1b';
-        ctx.fillRect(sx + 2, e.y + 4, e.w - 4, e.h - 8);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(sx + 6, e.y + 10, 6, 6);
-        ctx.fillRect(sx + 18, e.y + 10, 6, 6);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(sx + 8, e.y + 12, 3, 3);
-        ctx.fillRect(sx + 20, e.y + 12, 3, 3);
-        ctx.fillRect(sx + 4, e.y + e.h - 4, 8, 4);
-        ctx.fillRect(sx + 18, e.y + e.h - 4, 8, 4);
-        // 动态宽度需求标签
-        ctx.font = 'bold 10px sans-serif';
-        const tw = Math.max(96, Math.ceil(ctx.measureText(e.label).width) + 14);
-        ctx.fillStyle = 'rgba(15,23,42,0.9)';
-        ctx.fillRect(sx + 15 - tw / 2, e.y - 22, tw, 16);
-        ctx.fillStyle = '#fde047';
-        ctx.textAlign = 'center';
-        ctx.fillText(e.label, sx + 15, e.y - 10);
+        if (isChibi) {
+          // Q版圆润史莱姆小怪
+          ctx.fillStyle = '#e11d48';
+          roundRect(sx + 1, e.y + 4, e.w - 2, e.h - 4, 12); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(sx + 10, e.y + 15, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(sx + 20, e.y + 15, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(sx + 10, e.y + 15, 2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(sx + 20, e.y + 15, 2, 0, Math.PI * 2); ctx.fill();
+          ctx.font = 'bold 10px sans-serif';
+          const tw = Math.max(96, Math.ceil(ctx.measureText(e.label).width) + 16);
+          ctx.fillStyle = 'rgba(15,23,42,0.88)';
+          roundRect(sx + 15 - tw / 2, e.y - 24, tw, 18, 9); ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.textAlign = 'center';
+          ctx.fillText(e.label, sx + 15, e.y - 11);
+        } else {
+          ctx.fillStyle = '#991b1b';
+          ctx.fillRect(sx + 2, e.y + 4, e.w - 4, e.h - 8);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(sx + 6, e.y + 10, 6, 6);
+          ctx.fillRect(sx + 18, e.y + 10, 6, 6);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(sx + 8, e.y + 12, 3, 3);
+          ctx.fillRect(sx + 20, e.y + 12, 3, 3);
+          ctx.fillRect(sx + 4, e.y + e.h - 4, 8, 4);
+          ctx.fillRect(sx + 18, e.y + e.h - 4, 8, 4);
+          // 动态宽度需求标签
+          ctx.font = 'bold 10px sans-serif';
+          const tw = Math.max(96, Math.ceil(ctx.measureText(e.label).width) + 14);
+          ctx.fillStyle = 'rgba(15,23,42,0.9)';
+          ctx.fillRect(sx + 15 - tw / 2, e.y - 22, tw, 16);
+          ctx.fillStyle = '#fde047';
+          ctx.textAlign = 'center';
+          ctx.fillText(e.label, sx + 15, e.y - 10);
+        }
       }
 
       // 终点旗杆
@@ -1970,6 +2233,12 @@
       jumpBtn.addEventListener('touchstart', j, { passive: false });
     }
 
+    $('mario-theme-btn').onclick = () => {
+      progress.theme = progress.theme === 'chibi' ? 'pixel' : 'chibi';
+      saveProgress(progress);
+      updateHud();
+      $('mario-theme-btn').blur();
+    };
     $('mario-mute-btn').onclick = () => {
       progress.muted = !progress.muted;
       saveProgress(progress);
