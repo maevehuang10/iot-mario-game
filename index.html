@@ -618,10 +618,10 @@
         }
       ],
       enemies: [
-        { x: 640, need: 'wifi', label: '智能家电配网', tip: 'Wi-Fi + BLE 组合（如 Ai-WB2 / Ai-M61）最适合手机蓝牙快速配网后连路由器上云！' },
-        { x: 1150, need: 'lora', label: '大棚1km低功耗传输', tip: '1公里远距离且要电池撑半年？Wi-Fi 传不了那么远，要切【LoRa/WAN】才能踩扁它！' },
-        { x: 1440, need: 'ble', label: '近距离手机直连灯控', tip: '手机近距离低功耗直连控制，切换【BLE 蓝牙】（PB/TB系列）最省电！' },
-        { x: 1960, need: 'rf433', label: '433MHz 穿墙遥控', tip: 'Sub-GHz 433MHz 穿墙遥控/抄表场景，记得切换【RF433】（SG系列）！' }
+        { x: 640, need: 'wifi', scene: 'home_ac', label: '客厅空调蓝牙配网遥控', tip: '客厅空调/插座通过蓝牙快速配网连上家里路由器，用【Wi-Fi 6】(Ai-WB2 / Ai-M61) 就能下班路上远程开空调！' },
+        { x: 1150, need: 'lora', scene: 'greenhouse', label: '百亩大棚1km传温湿度', tip: '百亩大棚隔着 1 公里没有 Wi-Fi，靠电池传土壤温湿度，必须切【LoRa/WAN】！' },
+        { x: 1440, need: 'ble', scene: 'ble_lock', label: '卧室吸顶灯手机直连', tip: '手机靠近卧室吸顶灯或门锁蓝牙直连秒控制，切换【BLE 蓝牙】（PB/TB系列）最省电！' },
+        { x: 1960, need: 'rf433', scene: 'garage', label: '车库卷帘门穿墙遥控', tip: '老小区车库隔两堵墙按遥控器开门，Sub-GHz 433MHz 穿透力最强，切换【RF433】（SG系列）！' }
       ]
     },
     {
@@ -677,10 +677,10 @@
         }
       ],
       enemies: [
-        { x: 700, need: 'vc', label: '断网语音控风扇', tip: '断网还要语音控制？快切换【离线语音 VC】技能踩扁它！' },
-        { x: 1030, need: 'rd24', label: '人坐着不动灯就灭', tip: '解决人体存在检测痛点，切换【24G 雷达】（Rd-01/Rd-03）！' },
-        { x: 1520, need: 'rd10', label: '电池门锁省电唤醒', tip: '电池供电门锁对功耗极敏感，切换【10G 低功耗】（Rd-04）！' },
-        { x: 1840, need: 'rd60', label: '老人跌倒姿态监测', tip: '高精度姿态与呼吸心跳检测，要切换【60G 高精度】（Rd-6X / Rd-100）！' }
+        { x: 700, need: 'vc', scene: 'kitchen', label: '厨房沾面粉喊“开灯”', tip: '做饭手上沾满面粉没法按开关，断网也能本地喊“打开灯光”秒亮，切换【离线语音 VC】！' },
+        { x: 1030, need: 'rd24', scene: 'bed_lamp', label: '床边雷达感应起夜亮灯', tip: '家里床边装上 24GHz 雷达，半夜起夜下床或床上微动都能精准检出，暖光床灯自动亮起！切【24G 雷达】！' },
+        { x: 1520, need: 'rd10', scene: 'peephole', label: '家门猫眼有人停留唤醒', tip: '电池供电的防盗门智能猫眼，有人在门外停留就唤醒抓拍，极省电要切【10G 低功耗】(Rd-04)！' },
+        { x: 1840, need: 'rd60', scene: 'bath_fall', label: '独居老人浴室防跌倒', tip: '浴室不方便装摄像头，用 60GHz 毫米波雷达无接触监测跌倒与呼吸，切【60G 高精度】(Rd-6X)！' }
       ]
     },
     {
@@ -725,8 +725,8 @@
         }
       ],
       enemies: [
-        { x: 760, need: 'uwb', label: '室内10cm精准防撞', tip: '室内 10cm 级定位，切换【UWB (BU)】才能搞定！' },
-        { x: 1480, need: 'gps', label: '户外车辆米级追踪', tip: '户外开阔地广域定位，切换【GPS (GP)】！' }
+        { x: 760, need: 'uwb', scene: 'forklift', label: '地下仓库叉车10cm防撞', tip: '地下仓库收不到卫星信号，靠 UWB 基站+标签实现 10cm 级叉车防撞预警，切换【UWB (BU)】！' },
+        { x: 1480, need: 'gps', scene: 'truck', label: '高速冷链货车实时定位', tip: '货车跑在户外高速公路上，需要广域米级定位上报轨迹，切换【GPS (GP)】！' }
       ]
     },
     {
@@ -774,10 +774,10 @@
         }
       ],
       enemies: [
-        { x: 720, need: 'bv', label: 'AI 图像识别门禁', tip: '需要端侧 AI 视觉看懂画面？切【Ai-BV01】！' },
-        { x: 1210, need: 'pal', label: '大模型桌面语音伙伴', tip: '打造接入大模型的对话玩具，切【PalChat】！' },
-        { x: 1460, need: 'wv', label: '音视频AI陪护终端', tip: '既要看又要听还要互动，切【Ai-WV01】！' },
-        { x: 1730, need: 'mcp', label: 'MCP 协议硬件验证', tip: '快速验证 AI/MCP 硬件原型，切【九章验证板】！' }
+        { x: 720, need: 'bv', scene: 'doorbell', label: '门口AI门铃认出快递员', tip: '家门口智能门铃通过端侧 AI 视觉看懂画面，认出快递员或家人并推送通知，切【Ai-BV01】！' },
+        { x: 1210, need: 'pal', scene: 'desk_bot', label: '书桌AI桌宠陪娃问答', tip: '放在书桌上的 AI 语音伙伴，孩子问“为什么天是蓝的”直接语音解答，切【PalChat】！' },
+        { x: 1460, need: 'wv', scene: 'care_cam', label: '客厅AI陪护音视频对讲', tip: '既能看清家里画面又能实时语音互动的 AI 陪护终端，切【Ai-WV01】！' },
+        { x: 1730, need: 'mcp', scene: 'mcp_lab', label: '大模型MCP控制家里灯具', tip: '让大模型通过 MCP 协议读取传感器并控制硬件开关，快速验证原型切【九章验证板】！' }
       ]
     },
     {
@@ -825,10 +825,10 @@
         }
       ],
       enemies: [
-        { x: 730, need: 'sol4g', label: '野外泵站无Wi-Fi远程控', tip: '没有本地 Wi-Fi 的单点远程控制，切换【4G远程方案】！' },
-        { x: 1050, need: 'sollora', label: '200亩大棚统一采集', tip: '海量低功耗节点汇聚，切换【LoRaWAN方案】！' },
-        { x: 1480, need: 'soluwb', label: '化工厂厘米级电子围栏', tip: '高危车间高精度人员定位，切换【UWB方案】！' },
-        { x: 1790, need: 'solloc', label: '跨省冷链箱成品追踪', tip: '开箱即用的跨省资产追踪，切换【定位器方案】！' }
+        { x: 730, need: 'sol4g', scene: 'pump4g', label: '偏远水库4G远程抽水', tip: '野外水库没有宽带和 Wi-Fi，装上【4G远程方案】手机一点就能远程启停水泵！' },
+        { x: 1050, need: 'sollora', scene: 'farm_lora', label: '200亩智慧农场气象采集', tip: '节点 + 网关 + 平台整套打包，用【LoRaWAN方案】轻松管起 200 亩大棚！' },
+        { x: 1480, need: 'soluwb', scene: 'factory_uwb', label: '化工厂区人员安全围栏', tip: '基站 + 标签整套【UWB方案】，人员一靠近高危设备 10cm 级精度立刻告警！' },
+        { x: 1790, need: 'solloc', scene: 'cold_box', label: '跨省冷链箱成品追踪', tip: '开箱即用的【定位器方案】，冷链箱跨省运输全程轨迹实时可查！' }
       ]
     }
   ];
@@ -1764,8 +1764,116 @@
         ctx.strokeRect(sx + 3, c.y + bob, 12, 16);
       }
 
-      // 场景小怪
+      // 真实生活/工业场景像素道具（踩对模组后会亮灯/激活！）
+      function drawSceneProp(e) {
+        const px = Math.round(e.startX - cameraX);
+        if (px < -140 || px > CANVAS_W + 140) return;
+        const on = e.dead;
+        const gy = GROUND_Y;
+
+        if (e.scene === 'bed_lamp') {
+          // 家里床边 + 雷达感应床头灯
+          ctx.fillStyle = '#78350f'; ctx.fillRect(px - 42, gy - 20, 52, 20); // 床架
+          ctx.fillStyle = '#f8fafc'; ctx.fillRect(px - 38, gy - 26, 44, 10); // 床垫被子
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(px - 38, gy - 32, 12, 6);  // 枕头
+          ctx.fillStyle = '#92400e'; ctx.fillRect(px + 16, gy - 22, 22, 22); // 床头柜
+          // 雷达模块 + 台灯
+          ctx.fillStyle = '#38bdf8'; ctx.fillRect(px + 20, gy - 26, 8, 4);
+          ctx.fillStyle = '#475569'; ctx.fillRect(px + 25, gy - 36, 4, 14); // 灯柱
+          if (on) {
+            ctx.fillStyle = 'rgba(253, 224, 71, 0.35)';
+            ctx.beginPath(); ctx.arc(px + 27, gy - 42, 24, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = on ? '#fde047' : '#94a3b8';
+          ctx.fillRect(px + 18, gy - 48, 18, 12); // 灯罩
+          if (on) {
+            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('💡 起夜灯已亮', px + 10, gy - 58);
+          }
+        } else if (e.scene === 'kitchen' || e.scene === 'ble_lock') {
+          // 吊灯 / 吸顶灯
+          ctx.fillStyle = '#64748b'; ctx.fillRect(px - 2, gy - 72, 4, 18);
+          if (on) {
+            ctx.fillStyle = 'rgba(253, 224, 71, 0.35)';
+            ctx.beginPath(); ctx.arc(px, gy - 46, 26, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = on ? '#fde047' : '#cbd5e1';
+          ctx.fillRect(px - 16, gy - 54, 32, 12);
+          if (on) {
+            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('💡 已亮灯', px, gy - 78);
+          }
+        } else if (e.scene === 'peephole' || e.scene === 'doorbell') {
+          // 防盗门 + 智能猫眼/AI门铃
+          ctx.fillStyle = '#7c2d12'; ctx.fillRect(px - 18, gy - 68, 36, 68);
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(px - 18, gy - 68, 36, 68);
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(px - 4, gy - 48, 8, 12); // 猫眼
+          ctx.fillStyle = on ? '#4ade80' : '#ef4444'; ctx.fillRect(px - 2, gy - 45, 4, 4);
+          if (on) {
+            ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('📷 已唤醒抓拍', px, gy - 76);
+          }
+        } else if (e.scene === 'home_ac') {
+          // 客厅墙面空调
+          ctx.fillStyle = '#f8fafc'; ctx.fillRect(px - 26, gy - 68, 52, 18);
+          ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.strokeRect(px - 26, gy - 68, 52, 18);
+          ctx.fillStyle = on ? '#38bdf8' : '#94a3b8'; ctx.fillRect(px + 14, gy - 62, 6, 4);
+          if (on) {
+            ctx.fillStyle = '#bae6fd'; ctx.fillRect(px - 18, gy - 46, 6, 12); ctx.fillRect(px, gy - 46, 6, 12); ctx.fillRect(px + 16, gy - 46, 6, 12);
+            ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('❄️ 空调已开启', px, gy - 76);
+          }
+        } else if (e.scene === 'greenhouse' || e.scene === 'farm_lora') {
+          // 温室大棚
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.65)';
+          ctx.fillRect(px - 32, gy - 38, 64, 38);
+          ctx.fillStyle = '#16a34a'; ctx.fillRect(px - 20, gy - 16, 12, 16); ctx.fillRect(px + 8, gy - 16, 12, 16);
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(px - 32, gy - 38, 64, 38);
+          if (on) {
+            ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('📡 温湿度已回传', px, gy - 48);
+          }
+        } else if (e.scene === 'garage') {
+          // 车库卷帘门
+          ctx.fillStyle = '#cbd5e1'; ctx.fillRect(px - 28, gy - 54, 56, 54);
+          ctx.fillStyle = on ? '#0f172a' : '#64748b';
+          ctx.fillRect(px - 20, gy - 44, 40, on ? 12 : 44);
+          if (on) {
+            ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('🚪 车库门已开', px, gy - 62);
+          }
+        } else if (e.scene === 'forklift' || e.scene === 'factory_uwb') {
+          // 叉车 + UWB 10cm 测距
+          ctx.fillStyle = '#f59e0b'; ctx.fillRect(px - 22, gy - 26, 32, 20);
+          ctx.fillStyle = '#334155'; ctx.fillRect(px + 10, gy - 36, 4, 34); ctx.fillRect(px + 10, gy - 6, 16, 4);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 18, gy - 8, 8, 8); ctx.fillRect(px, gy - 8, 8, 8);
+          if (on) {
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('📏 10cm 防撞已激活', px, gy - 44);
+          }
+        } else if (e.scene === 'truck' || e.scene === 'cold_box') {
+          // 冷链货车
+          ctx.fillStyle = '#f8fafc'; ctx.fillRect(px - 28, gy - 32, 36, 24);
+          ctx.fillStyle = '#3b82f6'; ctx.fillRect(px + 8, gy - 24, 16, 16);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 22, gy - 8, 8, 8); ctx.fillRect(px + 10, gy - 8, 8, 8);
+          if (on) {
+            ctx.fillStyle = '#4ade80'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('🛰️ 轨迹上报中', px, gy - 40);
+          }
+        } else {
+          // 通用智能终端/雷达/AI 桌宠设备
+          ctx.fillStyle = '#334155'; ctx.fillRect(px - 18, gy - 36, 36, 36);
+          ctx.fillStyle = on ? '#38bdf8' : '#64748b'; ctx.fillRect(px - 12, gy - 30, 24, 16);
+          if (on) {
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('✅ 场景已上线', px, gy - 44);
+          }
+        }
+      }
+
+      // 先画场景像素道具，再画场景小怪
       for (const e of level.enemies) {
+        drawSceneProp(e);
         if (e.dead) continue;
         const sx = Math.round(e.x - cameraX);
         ctx.fillStyle = '#991b1b';
@@ -1778,11 +1886,12 @@
         ctx.fillRect(sx + 20, e.y + 12, 3, 3);
         ctx.fillRect(sx + 4, e.y + e.h - 4, 8, 4);
         ctx.fillRect(sx + 18, e.y + e.h - 4, 8, 4);
-        // 需求标签
-        ctx.fillStyle = 'rgba(15,23,42,0.88)';
-        ctx.fillRect(sx - 35, e.y - 22, 100, 16);
-        ctx.fillStyle = '#fde047';
+        // 动态宽度需求标签
         ctx.font = 'bold 10px sans-serif';
+        const tw = Math.max(96, Math.ceil(ctx.measureText(e.label).width) + 14);
+        ctx.fillStyle = 'rgba(15,23,42,0.9)';
+        ctx.fillRect(sx + 15 - tw / 2, e.y - 22, tw, 16);
+        ctx.fillStyle = '#fde047';
         ctx.textAlign = 'center';
         ctx.fillText(e.label, sx + 15, e.y - 10);
       }
