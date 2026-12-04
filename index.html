@@ -849,6 +849,7 @@
     ],
     5: [
       { id: 'lr_ra01_ra08', unlocks: ['LoRa系列', 'LoRaWAN系列'], q: 'Ra-01（SX1278）和 Ra-08（ASR6601）的区别是？', options: ['Ra-01 需外接 MCU；Ra-08 内置 MCU 与协议栈', 'Ra-01 内置 LoRaWAN；Ra-08 仅支持蓝牙通信', 'Ra-01 工作在 2.4G；Ra-08 工作在 60GHz 频段'], answer: 0, tip: 'Ra-01 是纯射频透传模组；Ra-08 内置主控与 LoRaWAN 协议栈，可用 AT 指令标准入网。' },
+      { id: 'lr_mcu_diff', unlocks: ['LoRa系列', 'LoRaWAN系列'], q: 'LoRa 模组与 LoRaWAN 模组在实际应用时最典型的硬件差异是？', options: ['LoRa 模组需外挂 MCU；LoRaWAN 内置 MCU 免外挂', 'LoRa 模组内置了 MCU；LoRaWAN 必须外挂 MCU', '两者均内置大算力 MCU，仅在工作天线频段上有差异'], answer: 0, tip: '核心差异在于：纯 LoRa 模组（如 Ra-01/02）没有主控，需外挂 MCU 驱动；LoRaWAN 模组（如 Ra-08）内置了 MCU 与协议栈，可直接独立或串口 AT 使用。' },
       { id: 'lr_vs_wan', unlocks: ['LoRa系列', 'LoRaWAN系列', 'LoRaWAN网关系列'], q: '为什么“买了 LoRa 模组不一定能直连 LoRaWAN 平台”？', options: ['LoRa 是调制技术，LoRaWAN 才是组网协议', 'LoRa 只能跑在 5G 频段，不兼容 Sub-1G 网关', 'LoRa 模组只能走蓝牙协议，无法连上云平台'], answer: 0, tip: 'LoRa 像“修路方式”，LoRaWAN 才是“交通规则”。标准入网需要支持 LoRaWAN 协议栈并配合网关。' },
       { id: 'lr_gateway', unlocks: ['LoRaWAN网关系列'], q: 'LoRaWAN 网络中，网关的核心作用是什么？', options: ['汇聚节点无线数据并转发至服务器', '直接替代云平台存储全部业务账单', '把 433MHz 信号转换成 Wi-Fi 给手机'], answer: 0, tip: '链路是：节点 → 网关 → 网络服务器 → 应用平台。网关负责无线汇聚和协议转发。' },
       { id: 'lr_sf', unlocks: ['LoRaWAN系列'], q: '【难懂术语】LoRa 的扩频因子（SF7~SF12）调大后会怎样？', options: ['距离更远、抗扰更强，但速率更慢更费电', '距离变近、穿透变弱，但传输速率成倍加快', '只改变通信加密等级，完全不影响传输距离'], answer: 0, tip: 'SF 越大相当于“拉长每个字大声喊”，抗干扰和距离提升，但空中发送时间变长、功耗升高。' },
