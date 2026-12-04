@@ -1663,6 +1663,7 @@
 
       // 垂直物理
       player.vy += GRAVITY;
+      const falling = player.vy > 0;
       const prevY = player.y;
       player.y += player.vy;
       player.onGround = false;
@@ -1724,7 +1725,7 @@
         if (e.x < e.startX - 55 || e.x > e.startX + 55) e.dir *= -1;
 
         if (aabb(player, e)) {
-          const isStomp = player.vy > 0 && prevY + player.h <= e.y + 16;
+          const isStomp = falling && prevY + player.h <= e.y + e.h * 0.85;
           if (isStomp && activeSkill && activeSkill.id === e.need) {
             e.dead = true;
             player.vy = -8.5;
@@ -1741,7 +1742,11 @@
             hearts = Math.max(0, hearts - 1);
             if (hearts === 0) hearts = 3;
             updateHud();
-            setHint(`⚠️ 没匹配对模组！${e.tip}`);
+            if (activeSkill && activeSkill.id === e.need) {
+              setHint(`💡 模组选对了（${activeSkill.label}），跳起来从它头顶踩下去就能激活场景！`);
+            } else {
+              setHint(`⚠️ 没匹配对模组！${e.tip}`);
+            }
           }
         }
       }
