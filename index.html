@@ -1725,10 +1725,24 @@
         e.x += e.dir * 1.1;
         if (e.x < e.startX - 55 || e.x > e.startX + 55) e.dir *= -1;
 
+        const needSkill = level.world.skills.find(s => s.id === e.need);
+        const needLabel = needSkill ? needSkill.label : e.need;
+        const distX = Math.abs((player.x + player.w / 2) - (e.x + e.w / 2));
+        const distY = Math.abs((player.y + player.h / 2) - (e.y + e.h / 2));
+
+        // 提前预警：在还没撞到前（约 150px 距离内）就先喊话提示能不能踩
+        if (distX < 155 && distY < 130) {
+          if (activeSkill && activeSkill.id === e.need) {
+            e.warnText = `✅ 对了(${activeSkill.label})！跳起来踩我！`;
+            e.warnTimer = 15;
+          } else {
+            e.warnText = `📢 别过来！不是${activeSkill ? activeSkill.label : '这个'}，我要找【${needLabel}】`;
+            e.warnTimer = 15;
+          }
+        }
+
         if (aabb(player, e)) {
           const isStomp = falling && prevY + player.h <= e.y + e.h * 0.85;
-          const needSkill = level.world.skills.find(s => s.id === e.need);
-          const needLabel = needSkill ? needSkill.label : e.need;
           if (isStomp && activeSkill && activeSkill.id === e.need) {
             e.dead = true;
             player.vy = -8.5;
@@ -1741,10 +1755,10 @@
           } else {
             if (activeSkill && activeSkill.id === e.need) {
               e.warnText = '✅ 模组对了！跳起来踩我头顶！';
-              e.warnTimer = 110;
+              e.warnTimer = 90;
             } else {
               e.warnText = `⚠️ 不是${activeSkill ? activeSkill.label : '这个'}！我要找【${needLabel}】`;
-              e.warnTimer = 150;
+              e.warnTimer = 120;
             }
             if (invulnTimer === 0) {
               playSfx('hurt', progress.muted);
