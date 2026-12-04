@@ -1507,7 +1507,7 @@
         platforms: w.platforms.map(p => ({ ...p })),
         pipes: w.pipes.map(p => ({ ...p })),
         questions: pickWorldQuestions(w.id, w.questions, progress.answeredIds),
-        enemies: w.enemies.map(e => ({ ...e, startX: e.x, y: GROUND_Y - 30, w: 30, h: 30, dir: -1, dead: false })),
+        enemies: w.enemies.map(e => ({ ...e, startX: e.x, y: GROUND_Y - 30, w: 30, h: 30, dir: -1, dead: false, warnText: '', warnTimer: 0 })),
         coins,
         popups: [],
         flagX: w.length - 110
@@ -1721,11 +1721,14 @@
       const activeSkill = level.world.skills[equippedSkillIdx];
       for (const e of level.enemies) {
         if (e.dead) continue;
+        if (e.warnTimer > 0) e.warnTimer -= 1;
         e.x += e.dir * 1.1;
         if (e.x < e.startX - 55 || e.x > e.startX + 55) e.dir *= -1;
 
         if (aabb(player, e)) {
           const isStomp = falling && prevY + player.h <= e.y + e.h * 0.85;
+          const needSkill = level.world.skills.find(s => s.id === e.need);
+          const needLabel = needSkill ? needSkill.label : e.need;
           if (isStomp && activeSkill && activeSkill.id === e.need) {
             e.dead = true;
             player.vy = -8.5;
@@ -1735,17 +1738,26 @@
             playSfx('stomp', progress.muted);
             level.popups.push({ x: e.x, y: e.y - 10, text: '选型正确 +10!', life: 45 });
             setHint(`✅ 选型命中！${e.tip}`);
-          } else if (invulnTimer === 0) {
-            playSfx('hurt', progress.muted);
-            invulnTimer = 65;
-            player.vy = -6;
-            hearts = Math.max(0, hearts - 1);
-            if (hearts === 0) hearts = 3;
-            updateHud();
+          } else {
             if (activeSkill && activeSkill.id === e.need) {
-              setHint(`💡 模组选对了（${activeSkill.label}），跳起来从它头顶踩下去就能激活场景！`);
+              e.warnText = '✅ 模组对了！跳起来踩我头顶！';
+              e.warnTimer = 110;
             } else {
-              setHint(`⚠️ 没匹配对模组！${e.tip}`);
+              e.warnText = `⚠️ 不是${activeSkill ? activeSkill.label : '这个'}！我要找【${needLabel}】`;
+              e.warnTimer = 150;
+            }
+            if (invulnTimer === 0) {
+              playSfx('hurt', progress.muted);
+              invulnTimer = 65;
+              player.vy = -6;
+              hearts = Math.max(0, hearts - 1);
+              if (hearts === 0) hearts = 3;
+              updateHud();
+              if (activeSkill && activeSkill.id === e.need) {
+                setHint(`💡 模组选对了（${activeSkill.label}），跳起来从它头顶踩下去就能激活场景！`);
+              } else {
+                setHint(`⚠️ ${e.label} 警告：“不是 ${activeSkill ? activeSkill.label : '这个'}，我要找【${needLabel}】！” — ${e.tip}`);
+              }
             }
           }
         }
@@ -2161,6 +2173,25 @@
           ctx.fillStyle = '#fde047';
           ctx.textAlign = 'center';
           ctx.fillText(e.label, sx + 15, e.y - 10);
+        }
+
+        // 碰触时头顶弹出“能不能碰/我要找XX模组”警告气泡
+        if (e.warnTimer > 0 && e.warnText) {
+          ctx.font = 'bold 11px sans-serif';
+          const bw = Math.max(120, Math.ceil(ctx.measureText(e.warnText).width) + 18);
+          const bx = Math.max(6, Math.min(CANVAS_W - bw - 6, sx + 15 - bw / 2));
+          const by = e.y - 48;
+          const isMatch = e.warnText.startsWith('✅');
+          ctx.fillStyle = isMatch ? '#16a34a' : '#dc2626';
+          if (isChibi) {
+            roundRect(bx, by, bw, 22, 11); ctx.fill();
+          } else {
+            ctx.fillRect(bx, by, bw, 22);
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, bw, 22);
+          }
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText(e.warnText, bx + bw / 2, by + 15);
         }
       }
 
