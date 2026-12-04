@@ -1780,10 +1780,20 @@
       // 弹出文字寿命
       level.popups = level.popups.filter(p => { p.y -= 0.7; p.life -= 1; return p.life > 0; });
 
-      // 到达终点旗杆
+      // 到达终点旗杆：必须完成本关所有 '?' 砖块答题才能通关
       if (player.x + player.w >= level.flagX) {
-        showWinModal();
-        return;
+        const unhitCount = level.questions.filter(q => !q.hit).length;
+        if (unhitCount > 0) {
+          player.x = level.flagX - player.w - 4;
+          playSfx('bump', progress.muted);
+          setHint(`🔒 还有 <strong>${unhitCount}</strong> 个「?」知识砖块未完成！请先回头顶开并答对所有问题再来升旗通关。`);
+          if (!level.popups.some(p => p.text.includes('未答题'))) {
+            level.popups.push({ x: level.flagX - 40, y: GROUND_Y - 120, text: `🔒 还有 ${unhitCount} 题未答!`, life: 55 });
+          }
+        } else {
+          showWinModal();
+          return;
+        }
       }
 
       // 摄像机跟随
@@ -2211,12 +2221,21 @@
 
       // 终点旗杆
       const fx = Math.round(level.flagX - cameraX);
+      const unhitLeft = level.questions.filter(q => !q.hit).length;
       ctx.fillStyle = '#e2e8f0';
       ctx.fillRect(fx, GROUND_Y - 170, 6, 170);
-      ctx.fillStyle = '#ef4444';
+      ctx.fillStyle = unhitLeft > 0 ? '#94a3b8' : '#ef4444';
       ctx.fillRect(fx + 6, GROUND_Y - 165, 34, 22);
-      ctx.fillStyle = '#fde047';
+      ctx.fillStyle = unhitLeft > 0 ? '#cbd5e1' : '#fde047';
       ctx.fillRect(fx - 3, GROUND_Y - 178, 12, 10);
+      if (unhitLeft > 0) {
+        ctx.fillStyle = 'rgba(15,23,42,0.88)';
+        ctx.fillRect(fx - 36, GROUND_Y - 204, 84, 18);
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`🔒 剩 ${unhitLeft} 题`, fx + 6, GROUND_Y - 191);
+      }
 
       // 主角
       drawPixelPlayer(player);
